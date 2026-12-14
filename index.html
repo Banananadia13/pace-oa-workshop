@@ -309,6 +309,28 @@ body.mode-team .client-only{display:none!important}
 @media (max-width:1180px){.k-viz{grid-template-columns:minmax(0,1fr) 190px}}
 @media (max-width:980px){#view-knee .bench{grid-template-columns:minmax(0,1fr)}.k-viz{grid-template-columns:minmax(0,1fr) 220px}}
 @media (max-width:640px){.k-viz{grid-template-columns:minmax(0,1fr)}}
+/* ---- radiology report ---- */
+.rgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.rdoc{background:#FFFFFF;color:#1E2230;border:1px solid var(--line);border-radius:6px;padding:22px 24px;box-shadow:0 2px 10px rgba(12,20,79,.08);font-size:15px;line-height:1.6}
+.rdoc p{margin:0 0 8px}
+.rd-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #1E2230;padding-bottom:12px;margin-bottom:14px}
+.rd-org{font-weight:800;font-size:18px;letter-spacing:.02em;margin:0;color:#1E2230}
+.rdoc .tiny{color:#5C5A63}
+.rd-meta{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:13px}.rd-meta span{color:#5C5A63}.rd-meta b{color:#1E2230}
+.rd-sec{margin-bottom:12px}.rd-sec h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5C5A63;margin:0 0 4px}
+.rd-conc{font-weight:700}
+.rd-sign{font-size:13px;color:#5C5A63;border-top:1px solid #DDD;padding-top:10px;margin-top:6px}
+.rterm{font:inherit;color:inherit;background:#FFF1B8;border:0;border-bottom:2px solid #E0A400;border-radius:3px;padding:0 2px;cursor:pointer;text-align:left;line-height:inherit}
+.rterm:hover{background:#FFE48A}.rterm.on{background:#0C144F;color:#fff;border-bottom-color:#0C144F}
+.rterm:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.rside{position:sticky;top:120px}
+.rx-t{margin:2px 0 6px}
+.steps3{margin:0;padding-left:20px;display:grid;gap:8px}
+.rwords{width:100%;border-collapse:collapse;font-size:14px}.rwords th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.rwords td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.rwords td:first-child{color:var(--rose-ink,var(--fg));text-decoration:line-through;text-decoration-color:var(--rose)}
+#r-prog .chipbtn{min-height:34px;padding:4px 10px;font-size:12.5px}
+@media (max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.rside{position:static}}
+@media (max-width:520px){.rdoc{padding:16px}}
 
 </style>
 </head>
@@ -421,13 +443,26 @@ body.mode-team .client-only{display:none!important}
 <!-- ================= SCAN ================= -->
 <section class="view" id="view-scan" hidden>
   <div class="view-head"><p class="eyebrow">Scan and person</p>
-    <h2 class="team-only">Same scan, different people</h2><h2 class="client-only">Your X-ray is not your future</h2>
-    <p class="muted team-only">Four people share the same X-ray grade. Guess how much pain each has, then reveal who they are.</p>
+    <h2 class="team-only">The radiologist’s report: explain it to John</h2><h2 class="client-only">What your X-ray report means</h2>
+    <p class="muted team-only">John has brought in his X-ray report. Tap the highlighted words, then choose how you would explain each one to him.</p>
+    <p class="muted client-only">X-ray reports are written for doctors, not for you. Tap any highlighted words to see what they mean in plain language.</p></div>
+  <div class="grid2 rgrid">
+    <article class="rdoc" id="r-doc" aria-label="Example radiology report"></article>
+    <div class="stack rside"><div class="panel stack" id="r-explain" aria-live="polite"></div>
+      <div class="row" id="r-prog" style="gap:6px;flex-wrap:wrap;align-items:center"></div></div>
+  </div>
+  <div class="panel stack mt team-only" id="r-final" hidden><h3>The question behind the questions</h3><div id="r-fq"></div></div>
+  <div class="grid2 mt">
+    <div class="panel stack team-only"><h3>Explaining any report in three steps</h3><ol class="steps3"><li><strong>Ask first.</strong> “What did you read or hear? What worries you most?”</li><li><strong>Translate and normalise.</strong> Plain words, and “very common in people your age, with and without pain”.</li><li><strong>Link to what can change.</strong> Strength, fitness, sleep, confidence and load are what we work on.</li></ol></div>
+    <div class="panel stack"><h3 class="team-only">Words that worry, and what to say instead</h3><h3 class="client-only">Words you might hear, and what they really mean</h3><table class="rwords"><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody id="r-words"></tbody></table></div>
+  </div>
+  <div class="row mt k3-link"><p style="margin:0;flex:1;min-width:220px"><strong class="team-only">See John’s report on the 3D knee.</strong><strong class="client-only">See this X-ray on a 3D knee.</strong> <span class="team-only">The X-ray filter at John’s settings shows the narrowed inner gap, the osteophytes and the slight bow. Switch to the living joint to see what the X-ray misses.</span><span class="client-only">Then switch to the living joint to see everything an X-ray can’t show.</span></p><button type="button" class="btn sm" data-open3d='{"st":1,"view":"front","nerve":false,"lens":"xray"}'>Open the 3D X-ray →</button></div>
+  <div class="view-head" style="margin-top:32px"><h3 class="team-only">Same report, different people</h3><h3 class="client-only">The same X-ray, four different people</h3>
+    <p class="muted team-only">This report could belong to any of these four people. Guess how much pain each has, then reveal who they are.</p>
     <p class="muted client-only">Four people with the same X-ray. Guess how each is going, then see their stories.</p></div>
   <div class="pcards" id="s-cards"></div>
   <div class="row mt"><button type="button" class="btn primary" id="s-reveal" disabled>Reveal the people</button><span class="tiny" id="s-hint">Make a guess for all four first.</span></div>
   <div class="callout mt" id="s-read" role="status" aria-live="polite" hidden></div>
-  <div class="row mt k3-link"><p style="margin:0;flex:1;min-width:220px"><strong class="team-only">What is “joint space narrowing”?</strong><strong class="client-only">What does the X-ray gap mean?</strong> <span class="team-only">Thinner cartilage, a meniscus pushed out of the joint, and small osteophytes at the margins, on a real knee.</span><span class="client-only">See what moderate changes look like inside a real knee.</span></p><button type="button" class="btn sm" data-open3d='{"st":1,"view":"front","nerve":false}'>See it in 3D →</button></div>
   <div class="panel stack mt" id="s-reverse" hidden></div>
   <div class="grid2 mt team-only">
     <div class="panel stack"><h3>Common in knees that don’t hurt</h3><p class="tiny">MRI findings in uninjured, pain-free knees (Culvenor 2019, 63 studies).</p><div class="chart-host" id="s-chart" role="img" aria-label="Prevalence of MRI findings in pain-free knees"></div></div>
@@ -1247,9 +1282,85 @@ function init(){recompute();K3.init();
 function update(){draw();runChart();dose();K3.refresh();}
 function setNerve(v){st.nerve=v;$('#k-nerve').setAttribute('aria-pressed',v);draw();}
 function open3d(o){o=o||{};if(o.st!=null){st.st=o.st;st.src='dials';setDialsUI();}if(o.nerve!=null)setNerve(o.nerve);
-  const b=$('#k-lens [data-v="live"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();if(o.view)K3.setView(o.view);if(o.predict)K3.startPredict();
+  const b=$(`#k-lens [data-v="${o.lens||'live'}"]`);if(b&&b.getAttribute('aria-pressed')!=='true')b.click();if(o.view)K3.setView(o.view);if(o.predict)K3.startPredict();
   if(location.hash!=='#knee')location.hash='#knee';setTimeout(()=>{const e=$('#k-lens');if(!e)return;const hd=document.querySelector('header'),off=(hd?hd.getBoundingClientRect().height:0)+12;window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-off,behavior:reduced?'auto':'smooth'});},120);}
 return{init,update,st,now,setNerve,open3d,check:()=>G.check()};})();
+
+/* ================= SCAN: THE RADIOLOGIST'S REPORT ================= */
+const RT={
+ wb:{t:'Weight-bearing views',plain:'The X-rays were taken standing up, with your weight through the knee. That shows the gap between the bones as it is when you use it.',
+  team:'Standing films load the joint, so joint space is measured under body weight. Lateral and skyline views show the patellofemoral joint.'},
+ jsn:{t:'Joint space narrowing',plain:'The gap between the thigh bone and shin bone is a bit smaller on the inner side. That gap is cartilage, which doesn’t show on X-ray. It’s thinner there, but cartilage has no nerves, and many people with this picture have little pain.',
+  team:'Narrowing is an indirect measure of cartilage thickness (and meniscal position). It relates weakly to pain between people.',
+  q:{p:'John asks: “What does ‘moderate joint space narrowing’ mean?”',o:[
+   ['The gap between the bones on the inner side is a bit smaller. That gap is cartilage, which doesn’t show on X-ray. It’s thinner there, but cartilage has no nerves, and lots of people with this picture have little pain. Stronger muscles help the joint share the load.',2,'Accurate, calm, and it ends on something John can change.'],
+   ['The cartilage has worn away on the inside, so the bones are starting to rub. That’s why it hurts.',0,'Inaccurate and threatening: there is still a gap, and cartilage loss doesn’t explain pain on its own. “Rubbing” fuels the fear John already has.'],
+   ['That’s just normal ageing. Nothing to worry about.',1,'Partly true, but it dismisses his concern and misses the chance to explain what he can do.']]}},
+ ost:{t:'Marginal osteophytes',plain:'Small bony edges at the sides of the joint. The bone widens the joint edges to spread load. They’re very common, including in knees that don’t hurt, and they don’t decide what you can do.',
+  team:'Osteophytes are an adaptive bony response at the joint margins. Present in about a quarter of pain-free knees on MRI (Culvenor 2019).',
+  q:{p:'John asks: “Bone spurs? Are they sharp? Do they dig in?”',o:[
+   ['Spurs are sharp bits of bone that catch when you move, so we’ll avoid deep bending.',0,'Inaccurate and fear-inducing. It also sets up avoidance of a movement he needs.'],
+   ['They mean the arthritis is advanced.',0,'Not true: osteophytes are common in mild OA and in pain-free knees.'],
+   ['They’re smooth bony edges, not sharp spikes. They’re the bone adapting, widening the joint edges to spread load. Lots of people have them with no pain, and they don’t limit what you can build towards.',2,'Corrects the image of a “spur”, frames it as adaptation, and keeps the focus on capacity.']]}},
+ scl:{t:'Subchondral sclerosis',plain:'The bone just under the cartilage looks a bit denser. Bone is living tissue: it thickens where it takes more load.',
+  team:'Increased bone density beneath the cartilage, a remodelling response to load. It shows bone adapts.',
+  q:{p:'John asks: “Sclerosis sounds serious. Is my bone dying?”',o:[
+   ['It’s a technical term. Don’t worry about it.',1,'Withholding. John will look it up, and “sclerosis” online sounds frightening.'],
+   ['No. It means the bone under the cartilage has become a bit denser, because it’s been taking more load. It’s a sign that bone is living tissue that adapts, like muscle does.',2,'Clear, accurate and reassuring, and it supports the “living, adaptable knee” message.'],
+   ['It means the bone is hardening, which happens as the joint wears out.',0,'“Wears out” reinforces John’s belief that his knee is a part that gets used up.']]}},
+ eff:{t:'Small suprapatellar effusion',plain:'A little extra fluid in the pouch above the kneecap. An irritated joint lining makes more fluid. It often comes and goes with flares and settles with the right amount of activity.',
+  team:'Fluid in the suprapatellar recess suggests synovial irritation. Synovitis and effusion relate to pain and fluctuate.',
+  q:{p:'John asks: “Fluid on the knee? Should I be resting it?”',o:[
+   ['Yes. Fluid means you’ve damaged it, so rest it until the fluid goes.',0,'Inaccurate, and rest is likely to make him weaker and more sensitive.'],
+   ['There’s a little extra fluid, which means the joint lining is a bit irritated. It tends to come and go, a bit like a flare. We’ll adjust the load so it settles, not stop moving.',2,'Explains what it means and how it changes, and frames the plan as adjusting, not stopping.'],
+   ['It’s nothing. Keep doing everything as normal.',1,'Dismissive. A swollen knee may need the load adjusted for a while.']]}},
+ varus:{t:'Mild varus alignment',plain:'The knee sits slightly bow-legged, so a bit more weight goes through the inner side. That’s common, and why the inner side shows more change.',
+  team:'Varus alignment loads the medial compartment more, which fits the medial-dominant pattern.'},
+ lat:{t:'Lateral compartment preserved',plain:'The outer side of the knee looks healthy.',team:'The lateral tibiofemoral joint space is normal.'},
+ pfj:{t:'Mild patellofemoral degenerative change',plain:'Some mild change behind the kneecap. “Degenerative” is a radiology word for changes that come with age and load. It doesn’t mean the knee is crumbling or getting worse every day.',
+  team:'“Degenerative” is a loaded word for clients. Translate it rather than repeating it.'},
+ nofx:{t:'No fracture or loose body',plain:'Nothing is broken and there are no loose pieces in the joint.',team:'Important negatives: no acute bony injury or loose body.'},
+ conc:{t:'Moderate medial compartment osteoarthritis (Kellgren–Lawrence grade 3)',plain:'This describes how the joint looks, not how it works. Lots of people with the same grade are active with little pain. Strength, fitness, sleep and confidence make a bigger difference, and they can change.',
+  team:'KL grade 3 = definite narrowing, multiple osteophytes, some sclerosis. Grade relates weakly to pain and function between people (Bedson & Croft 2008).',
+  q:{p:'John asks: “Grade 3? Out of 4? So I’m nearly at the end?”',o:[
+   ['The radiologist says it’s moderate osteoarthritis, grade 3.',1,'Accurate, but it just reads the report back. John is left with “grade 3 of 4”.'],
+   ['It’s a grade for how the joint looks on X-ray, not how it works or where it’s heading. People with the same grade range from pain-free and very active to quite limited. What makes the biggest difference is strength, fitness, sleep and confidence, and we can work on all of those.',2,'Separates the picture from the person, and hands John some control.'],
+   ['Grade 3 means it’s fairly advanced, so we need to protect it from here on.',0,'This is the “protect” message that has already led John to give up running, golf and gardening.']]}}
+};
+const RQ_ORDER=['jsn','ost','scl','eff','conc'];
+const RFINAL={p:'John: “My GP said it’s bone on bone. Will I need a knee replacement?”',o:[
+ ['Not yet, but that’s eventually where it goes. Exercise can delay it.',0,'This confirms the “wearing out” story and frames exercise as a holding pattern.'],
+ ['What did you understand when your GP said that? … The report shows there’s still a gap between the bones, so it isn’t bone on bone. Surgery is an option for people who still have severe pain and limits after a good go at exercise and education. Most people with this report never need it, and exercise is the first treatment for a reason.',2,'Asks first, corrects the belief with his own report, and puts surgery in context without dismissing it.'],
+ ['Don’t worry about what the GP said. Let’s just focus on exercise.',1,'Dismisses his concern and undermines the GP. Correct the belief using the report instead.']]};
+function initReport(){
+  const done={},ans={};let active=null;
+  const term=(k,txt)=>`<button type="button" class="rterm" data-t="${k}">${txt||RT[k].t}</button>`;
+  $('#r-doc').innerHTML=`<div class="rd-top"><div><p class="rd-org">Example Radiology</p><p class="tiny">Teaching example · not a real report</p></div><div class="rd-meta"><span>Patient</span><b>John (case study), 58</b><span>Referrer</span><b>General practitioner</b><span>Examination</span><b>X-ray right knee</b></div></div>
+   <div class="rd-sec"><h4>Clinical history</h4><p>18 months of right medial knee pain and stiffness, worse with stairs and sit-to-stand. ? Osteoarthritis.</p></div>
+   <div class="rd-sec"><h4>Technique</h4><p>${term('wb','Weight-bearing')} AP, lateral and skyline views of the right knee.</p></div>
+   <div class="rd-sec"><h4>Findings</h4><p>There is ${term('jsn','moderate joint space narrowing')} of the medial tibiofemoral compartment, with ${term('ost','marginal osteophytes')} arising from the medial femoral condyle and medial tibial plateau. There is ${term('scl','subchondral sclerosis')} of the medial tibial plateau. ${term('varus')}.</p>
+    <p>The ${term('lat','lateral compartment is preserved')}. ${term('pfj')} with small osteophytes at the patellar poles.</p>
+    <p>${term('eff')}. ${term('nofx','No fracture or loose body')}. Soft tissues otherwise unremarkable.</p></div>
+   <div class="rd-sec"><h4>Conclusion</h4><p class="rd-conc">${term('conc')}.</p></div>
+   <p class="rd-sign">Reported by: Consultant Radiologist (example)</p>`;
+  const show=k=>{active=k;$$('.rterm').forEach(b=>b.classList.toggle('on',b.dataset.t===k));const r=RT[k],cl=isClient();
+    let h=`<p class="eyebrow">${cl?'In plain words':'The term'}</p><h3 class="rx-t">${esc(r.t)}</h3>`;
+    if(cl){h+=`<p class="quote2" style="font-size:16px">${esc(r.plain)}</p>`;}
+    else if(r.q){const a=ans[k];h+=`<p class="tiny"><strong>What it means:</strong> ${esc(r.team)}</p><p style="margin:10px 0 8px"><strong>${esc(r.q.p)}</strong> Choose how you’d explain it.</p><div class="opts">${r.q.o.map((o,i)=>{const cls=a==null?'':o[1]===2?' good':(i===a?(o[1]===1?' ok':' bad'):'');return `<button type="button" class="opt${cls}" data-o="${i}" ${a!=null?'disabled':''}>${esc(o[0])}</button>`;}).join('')}</div>${a!=null?`<div class="callout mt${r.q.o[a][1]===2?'':' warn'}">${esc(r.q.o[a][2])}${r.q.o[a][1]===2?'':' <strong>The green answer is stronger:</strong> '+esc(r.q.o.find(o=>o[1]===2)[2])}</div><details class="mt"><summary class="tiny">Plain words for the client</summary><p class="tiny">${esc(r.plain)}</p></details>`:''}`;}
+    else h+=`<p class="tiny"><strong>What it means:</strong> ${esc(r.team)}</p><p class="tiny" style="margin-top:8px"><strong>Plain words:</strong> ${esc(r.plain)}</p>`;
+    $('#r-explain').innerHTML=h;
+    $$('#r-explain .opt').forEach(b=>b.onclick=()=>{ans[k]=+b.dataset.o;done[k]=true;show(k);prog();});};
+  const prog=()=>{const n=RQ_ORDER.filter(k=>ans[k]!=null).length,best=RQ_ORDER.filter(k=>ans[k]!=null&&RT[k].q.o[ans[k]][1]===2).length;
+    $('#r-prog').innerHTML=isClient()?'':`<span class="tiny">Explained <strong>${n} of 5</strong> key terms${n?` · best answer ${best} of ${n}`:''}</span>${RQ_ORDER.map(k=>`<button type="button" class="chipbtn" data-go="${k}" aria-pressed="${ans[k]!=null}">${esc(RT[k].t.split(' (')[0].replace('Moderate medial compartment osteoarthritis','The conclusion'))}</button>`).join('')}`;
+    $('#r-final').hidden=isClient()||n<5;};
+  $('#r-doc').addEventListener('click',e=>{const b=e.target.closest('.rterm');if(b)show(b.dataset.t);});
+  $('#r-prog').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);$('#r-explain').scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}});
+  let fa=null;const fin=()=>{$('#r-fq').innerHTML=`<p><strong>${esc(RFINAL.p)}</strong></p><div class="opts">${RFINAL.o.map((o,i)=>{const cls=fa==null?'':o[1]===2?' good':(i===fa?(o[1]===1?' ok':' bad'):'');return `<button type="button" class="opt${cls}" data-o="${i}" ${fa!=null?'disabled':''}>${esc(o[0])}</button>`;}).join('')}</div>${fa!=null?`<div class="callout mt${RFINAL.o[fa][1]===2?'':' warn'}">${esc(RFINAL.o[fa][2])}${RFINAL.o[fa][1]===2?'':' <strong>The green answer is stronger:</strong> '+esc(RFINAL.o.find(o=>o[1]===2)[2])}</div>`:''}`;
+    $$('#r-fq .opt').forEach(b=>b.onclick=()=>{fa=+b.dataset.o;window.RDONE=true;fin();});};
+  fin();
+  $('#r-words').innerHTML=[['Bone on bone','There’s still a gap: that’s your cartilage'],['Wear and tear','Changes that come with age and load'],['Degenerative','Normal age-related change'],['Grade 3 out of 4','A description of the picture, not of you'],['Bone spurs','Smooth bony edges that spread load'],['Your knee is worn out','Your knee is living tissue that adapts to load']].map(w=>`<tr><td>“${esc(w[0])}”</td><td>“${esc(w[1])}”</td></tr>`).join('');
+  show('jsn');prog();
+  window.RSHOW=()=>{show(active||'jsn');prog();};}
 
 /* ================= START ================= */
 const CASES={
@@ -1534,12 +1645,12 @@ function initCheck(){
 
 /* ================= APP ================= */
 const CLIENT_VIEWS=['start','knee','scan','pain'];let APP;
-function mode(m){document.body.classList.toggle('mode-team',m==='team');document.body.classList.toggle('mode-client',m==='client');store.set('mode',m);K.update();
+function mode(m){document.body.classList.toggle('mode-team',m==='team');document.body.classList.toggle('mode-client',m==='client');store.set('mode',m);K.update();if(window.RSHOW)RSHOW();
   if(m==='client'&&!CLIENT_VIEWS.includes((location.hash||'#start').slice(1)))location.hash='#start';else if(APP)APP.route();}
 function navFix(v){$$('#nav a').forEach(a=>{const id=a.getAttribute('href').slice(1);a.classList.toggle('team-only',!CLIENT_VIEWS.includes(id));});
   const row=$('#view-'+v+' .next-row');if(row)$$('a',row).forEach(a=>{const id=a.getAttribute('href').slice(1);if(!CLIENT_VIEWS.includes(id))a.classList.add('team-only');});}
 (function boot(){const m=store.get('mode','team');document.body.classList.add('mode-'+m);
-  initStart();K.init();initScan();initPain();initLens();initCases();initPlan();initCheck();
+  initStart();K.init();initReport();initScan();initPain();initLens();initCases();initPlan();initCheck();
   seg('#mode','data-v',mode,m);
   APP=P.app({id:'m2-oa',views:[['start','Start'],['knee','The living knee'],['scan','Scan and person'],['pain','Why it hurts'],['lens','Exercise lens'],['cases','Cases'],['plan','Plan'],['check','Check']],onShow:v=>{navFix(v);if(v==='knee')K.update();}});
   if(m==='client'&&!CLIENT_VIEWS.includes((location.hash||'#start').slice(1)))location.hash='#start';})();
